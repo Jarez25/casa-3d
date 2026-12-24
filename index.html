@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Recorrido 3D | Casa de tres habitaciones</title>
+    <meta name="description" content="Recorre en 3D una casa, un apartamento y un dúplex con piscina, en bosque, playa o ciudad: desliza para la visita guiada o camina libremente." />
+    <meta name="theme-color" content="#bcd8ea" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c2f5e'/%3E%3Cpath d='M8 7h16v18h-6v-6h-4v6H8z' fill='%23fff'/%3E%3C/svg%3E" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Vista 3D de la casa"></canvas>
+    <main class="cards">
+      <section class="card wide on"><h1>Casa de tres habitaciones</h1></section>
+    </main>
+    <div id="puntos"></div>
+    <p id="etiqueta" aria-hidden="true" hidden></p>
+    <div class="arriba">
+      <button class="btn alt" data-catalogo>Catálogo</button>
+      <button class="btn alt" data-panel aria-expanded="false" aria-controls="panel">Diseño y escenario</button>
+      <button class="btn alt" data-planos>Planos</button>
+    </div>
+    <section id="panel" aria-label="Diseño y escenario" hidden>
+      <h2>Diseño</h2>
+      <div class="disenos" data-grupo="diseno"></div>
+      <h2>Lugar</h2>
+      <div class="opciones" data-grupo="lugar" role="group" aria-label="Lugar"></div>
+      <h2>Hora</h2>
+      <div class="opciones" data-grupo="hora" role="group" aria-label="Hora"></div>
+    </section>
+    <aside id="ficha" tabindex="-1" aria-label="Ficha del mueble" hidden>
+      <button class="cerrar" data-cerrar aria-label="Cerrar ficha"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      <h2></h2>
+      <p class="precio"></p>
+      <p class="detalle"></p>
+      <p class="medidas"></p>
+      <div class="control"></div>
+      <div class="acts"><button class="btn" data-catalogo>Ver catálogo</button></div>
+    </aside>
+    <dialog id="catalogo" aria-labelledby="titulo-catalogo">
+      <header>
+        <h2 id="titulo-catalogo" tabindex="-1" autofocus>Catálogo de muebles</h2>
+        <button class="cerrar" data-cerrar aria-label="Cerrar catálogo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+        <p>Los muebles que ves en el recorrido. Precios de referencia en dólares.</p>
+        <div class="filtros" role="group" aria-label="Filtrar por cuarto"></div>
+      </header>
+      <div class="rejilla"></div>
+    </dialog>
+    <dialog id="planos" aria-labelledby="titulo-planos">
+      <header>
+        <h2 id="titulo-planos" tabindex="-1" autofocus>Planos</h2>
+        <button class="cerrar" data-cerrar aria-label="Cerrar plano"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+        <div class="tipos opciones" role="group" aria-label="Instalación"><button type="button" data-tipo="electrico">Eléctrico</button><button type="button" data-tipo="agua">Agua y drenaje</button></div>
+        <div class="filtros" role="group" aria-label="Lámina"></div>
+        <div class="barra">
+          <label><span></span> <select></select></label>
+          <span><button class="btn alt" data-zoom="-1" aria-label="Alejar">−</button><button class="btn alt" data-zoom="1" aria-label="Acercar">+</button></span>
+          <a class="btn" download>Descargar PDF</a>
+        </div>
+      </header>
+      <div class="hoja" tabindex="0" role="region" aria-label="Lámina"></div>
+    </dialog>
+    <nav class="plan" aria-label="Plano de la casa">
+      <svg><g id="cuartos"></g><g id="you"><path d="M0 0 -1.15 -2.1A2.4 2.4 0 0 1 1.15 -2.1Z"/><circle r=".36"/></g></svg>
+    </nav>
+    <div class="walk-ui">
+      <p class="hint"><span class="keys">Muévete con W A S D o las flechas y arrastra para mirar.</span><span class="fingers">Usa la palanca para moverte y arrastra para mirar.</span></p>
+      <button class="btn" data-exit>Volver al recorrido</button>
+      <div id="stick" aria-hidden="true"><i></i></div>
+    </div>
+    <p class="fallback">Tu navegador no pudo iniciar la vista 3D. Activa la aceleración por hardware o prueba con otro navegador.</p>
+    <p id="loading" role="status">Preparando la casa</p>
+    <div id="track" aria-hidden="true"></div>
+  </body>
+</html>
